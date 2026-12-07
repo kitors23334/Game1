@@ -1,6 +1,26 @@
 #include "GameObject.h"
 #include "Game.h"
 
+void UpdateColor(Brick& brick) {
+    int remaining = brick.hitPoints - brick.hitCount;
+    if (remaining >= 3)
+        brick.BrickOb.setFillColor(sf::Color::Yellow);
+    else if (remaining == 2)
+        brick.BrickOb.setFillColor(sf::Color::Blue);
+    else
+        brick.BrickOb.setFillColor(sf::Color::Green);
+}
+
+void DurableUpdateColor(DurableBrick& durablebrick) {
+    int remaining = durablebrick.hitPoints - durablebrick.hitCount;
+    if (remaining >= 3)
+        durablebrick.DurableBrickOb.setFillColor(sf::Color::Yellow);
+    else if (remaining == 2)
+        durablebrick.DurableBrickOb.setFillColor(sf::Color::Blue);
+    else
+        durablebrick.DurableBrickOb.setFillColor(sf::Color::Green);
+}
+
 void InitBall(Ball& ball, const Game& game)
 {
     // Init player state
@@ -29,11 +49,6 @@ void InitBrick(Brick& brick, Game& game) {
     void UpdateColor();
 }
 
-void DrawBrick(Brick& brick, sf::RenderWindow& window) {
-    brick.BrickOb.setPosition(brick.position.x, brick.position.y);
-    window.draw(brick.BrickOb);
-}
-
 void InitDurableBrick(DurableBrick& durablebrick, Game& game) {
     Position2D simplerandomPos = GetRandomPositionInScreen(SCREEN_WIDTH, SCREEN_HEIGHT);
 
@@ -43,10 +58,5 @@ void InitDurableBrick(DurableBrick& durablebrick, Game& game) {
     durablebrick.DurableBrickOb.setSize(sf::Vector2f(40.f, 40.f));
     durablebrick.DurableBrickOb.setOrigin(durablebrick.DurableBrickOb.getSize() / 2.f);
     void UpdateColor();
-}
-
-void DrawDurableBrick(DurableBrick& durablebrick, sf::RenderWindow& window) {
-    durablebrick.DurableBrickOb.setPosition(durablebrick.position.x, durablebrick.position.y);
-    window.draw(durablebrick.DurableBrickOb);
 }
 

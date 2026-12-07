@@ -11,6 +11,7 @@
 #include <string>
 #include "Menu.h"
 #include "physics.h"
+#include"GameObject.h"
 
 int main()
 {
@@ -70,6 +71,14 @@ int main()
 			isTouchingRight = true;
 		}
 
+		for (int i = 0; i < state.simplecubeCount; ++i)
+		{
+			DurableBrick& db = *state.durablebricks[i];
+			Brick& b = *state.bricks[i];
+			DurableUpdateColor(db);
+			UpdateColor(b);
+		}
+
 		float dt = clock.restart().asSeconds();
 
 		if (isGameFinished == false)
@@ -86,7 +95,7 @@ int main()
 					Brick& brick = *state.bricks[i];
 					if (!brick.isActive) continue;
 
-					if (HandleBallBrickBounce(game.ball, brick)) {
+					if (brick.HandleBallBrickBounce(game.ball, brick)) {
 						brick.isActive = false;  // куб исчезает
 					}
 				}
@@ -95,7 +104,7 @@ int main()
 					DurableBrick& durablebrick = *state.durablebricks[i];
 					if (!durablebrick.isActive) continue;
 
-					if (HandleBallDurableBrickBounce(game.ball, durablebrick)) {
+					if (durablebrick.HandleBallDurableBrickBounce(game.ball, durablebrick)) {
 						durablebrick.isActive = false;  // куб исчезает
 					}
 				}
@@ -113,7 +122,7 @@ int main()
 			if (!brick.isActive) {
 				continue;  // не рисуем
 			}
-			DrawBrick(brick, window);
+			brick.DrawBrick(brick, window);
 		}
 		// draw simplecube
 		for (int i = 0; i < state.simplecubeCount; ++i) {
@@ -121,7 +130,7 @@ int main()
 			if (!durablebrick.isActive) {
 				continue;  // не рисуем
 			}
-			DrawDurableBrick(durablebrick, window);
+			durablebrick.DrawDurableBrick(durablebrick, window);
 		}
 		NadoMenu_Start(state, game, window);
 		NadoMenu_Restart(state, game, window);

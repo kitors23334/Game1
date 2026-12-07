@@ -71,8 +71,6 @@ public:
 	sf::Clock pauseCooldownf;      // таймер
 
 };
-void DurableUpdateColor(DurableBrick& durablebrick);
-void UpdateColor(Brick& brick);
 void RestartGame(Game& game);
 void InitGame(GameState& state, Game& game);
 void UpdateGame(Game& game, float deltaTime);
